@@ -1,0 +1,39 @@
+
+name: Build & Release Solfract
+
+# This workflow is triggered whenever a new release is created on GitHub.
+on:
+  release:
+    types: [created]
+
+jobs:
+  build:
+    # We will run this job on the latest version of Ubuntu.
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout the repository code
+      # This action checks-out your repository under $GITHUB_WORKSPACE, so your job can access it.
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # 2. Use the community-driven love-release action to build distributions.
+      # This is the core step that packages the game for all target platforms.
+      - name: Create LÖVE distributions
+        uses: love-actions/love-release@v1
+        with:
+          # The directory containing the LÖVE project (where main.lua is).
+          source_dir: './'
+          # The name of the game, used for the output files.
+          package_name: 'Solfract'
+          # The version of the LÖVE engine to use for packaging.
+          love_version: '11.4'
+          # The target platforms as requested.
+          platforms: 'windows,macos,linux,android'
+          # The GitHub token is required to upload the build artifacts to the release page.
+          # secrets.GITHUB_TOKEN is automatically provided by GitHub.
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          # The ID of the release that triggered the workflow.
+          # This ensures the artifacts are attached to the correct release.
+          release_id: ${{ github.event.release.id }}
+

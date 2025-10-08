@@ -1,0 +1,8 @@
+# Environment variables
+.env
+
+# Gemini session metadata
+GEMINI.md
+
+# Debug directory
+debug/
